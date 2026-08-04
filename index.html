@@ -1,213 +1,23 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NovaMarket - Tienda Online Básica</title>
-    <meta name="description" content="Catálogo digital con carrito básico, pagos rápidos y envío por WhatsApp. NovaMarket, tienda responsive lista para portafolio.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-MmU8xEe7dBDEuDfSU/EYEYVplpXCMVvjJPEjmvYzu3/n6PvJEa3TBUnIFVQGryuVKy7jH9MuNoMylkzN96IVg==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
-    <link rel="stylesheet" href="assets/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo · ZyvexWeb</title>
+  <meta name="description" content="Demo profesional creada por ZyvexWeb.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header class="topbar">
-        <div class="container">
-            <p><i class="fas fa-bolt"></i> Entregas en 24h dentro de Lima</p>
-            <div class="topbar-actions">
-                <a href="tel:+51987611223"><i class="fas fa-phone"></i> +51 987 611 223</a>
-                <a href="https://wa.me/51987611223" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Escríbenos</a>
-            </div>
-        </div>
-    </header>
-
-    <nav class="navbar" aria-label="Menú principal">
-        <div class="container">
-            <a class="brand" href="#inicio">
-                <span class="brand-icon"><i class="fas fa-store"></i></span>
-                <span>NovaMarket</span>
-            </a>
-            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-label="Abrir menú">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-menu" id="navMenu">
-                <li><a class="nav-link" href="#productos">Productos</a></li>
-                <li><a class="nav-link" href="#pagos">Pagos</a></li>
-                <li><a class="nav-link" href="#reseñas">Reseñas</a></li>
-                <li><a class="nav-link" href="#faq">FAQ</a></li>
-            </ul>
-            <button class="cart-button" id="cartToggle" aria-label="Abrir carrito">
-                <i class="fas fa-shopping-bag"></i>
-                <span id="cartCount" class="cart-count">0</span>
-            </button>
-        </div>
-    </nav>
-
-    <main>
-        <section class="hero" id="inicio">
-            <div class="container hero-grid">
-                <div class="hero-copy">
-                    <span class="badge">Colección verano 2025</span>
-                    <h1>Compra tus esenciales con un carrito simple y efectivo</h1>
-                    <p>Catálogo gestionado desde JSON, carrito hecho a mano con JavaScript y envíos directos por WhatsApp. Perfecto para emprendedores que quieren vender hoy.</p>
-                    <div class="hero-actions">
-                        <a class="btn btn-primary" href="#productos">Ver productos</a>
-                        <a class="btn btn-outline" href="#pagos">Opciones de pago</a>
-                    </div>
-                    <ul class="hero-benefits">
-                        <li><i class="fas fa-shipping-fast"></i> Delivery express</li>
-                        <li><i class="fas fa-shield-heart"></i> Pagos verificados</li>
-                        <li><i class="fas fa-mobile"></i> Totalmente responsive</li>
-                    </ul>
-                </div>
-                <div class="hero-visual">
-                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=950&q=80" alt="Productos modernos sobre fondo blanco">
-                    <div class="hero-card">
-                        <h3>Carrito inteligente</h3>
-                        <p>Actualiza cantidades, calcula totales y resume pedidos listos para WhatsApp.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="products" id="productos" aria-labelledby="products-title">
-            <div class="container">
-                <div class="section-header">
-                    <span class="badge">Catálogo</span>
-                    <h2 id="products-title">Productos destacados</h2>
-                    <p>Los artículos se cargan dinámicamente desde <strong>products.json</strong> para mantener el inventario actualizado sin tocar el HTML.</p>
-                </div>
-                <div class="products-toolbar">
-                    <input type="search" id="searchInput" placeholder="Buscar por nombre o categoría..." aria-label="Buscar productos">
-                    <select id="categoryFilter" aria-label="Filtrar por categoría">
-                        <option value="all">Todas las categorías</option>
-                    </select>
-                </div>
-                <div class="product-grid" id="productGrid" aria-live="polite"></div>
-            </div>
-        </section>
-
-        <section class="payments" id="pagos" aria-labelledby="payments-title">
-            <div class="container payments-grid">
-                <div>
-                    <span class="badge">Pagos</span>
-                    <h2 id="payments-title">Pagos simples y seguros</h2>
-                    <p>Al completar tu pedido puedes elegir cualquiera de nuestras opciones. Solo adjunta el voucher por WhatsApp.</p>
-                    <ul class="payment-options">
-                        <li><i class="fas fa-mobile"></i> <strong>Yape</strong> - 987 611 223 (NovaMarket)</li>
-                        <li><i class="fas fa-qrcode"></i> <strong>Plin</strong> - 987 611 223</li>
-                        <li><i class="fas fa-building-columns"></i> <strong>Transferencia BCP</strong> - Cta. Corriente 123-45678901-0-12</li>
-                    </ul>
-                </div>
-                <div class="payments-card">
-                    <h3>¿Cómo proceder?</h3>
-                    <ol>
-                        <li>Agrega tus productos al carrito</li>
-                        <li>Presiona <strong>Finalizar pedido</strong></li>
-                        <li>Aparecerá un resumen en WhatsApp listo para enviar</li>
-                        <li>Selecciona método de pago y adjunta comprobante</li>
-                    </ol>
-                    <button class="btn btn-primary" id="checkoutButton">Finalizar pedido</button>
-                </div>
-            </div>
-        </section>
-
-        <section class="reviews" id="reseñas" aria-labelledby="reviews-title">
-            <div class="container">
-                <div class="section-header">
-                    <span class="badge">Clientes felices</span>
-                    <h2 id="reviews-title">Experiencias reales</h2>
-                </div>
-                <div class="review-grid">
-                    <article class="review-card">
-                        <p>“La web es ligera, el carrito es clarísimo y pude compartir mi pedido por WhatsApp en segundos.”</p>
-                        <h3>María G.</h3>
-                        <span class="rating">★★★★★</span>
-                    </article>
-                    <article class="review-card">
-                        <p>“Perfecto para mostrarlo en mi portafolio. Los pagos están bien explicados y la experiencia móvil es impecable.”</p>
-                        <h3>Ronald V.</h3>
-                        <span class="rating">★★★★★</span>
-                    </article>
-                    <article class="review-card">
-                        <p>“Me gustó que el inventario viene de JSON, puedo actualizarlo sin tocar la estructura principal.”</p>
-                        <h3>Claudia P.</h3>
-                        <span class="rating">★★★★★</span>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="faq" id="faq" aria-labelledby="faq-title">
-            <div class="container">
-                <div class="section-header">
-                    <span class="badge">FAQ</span>
-                    <h2 id="faq-title">Preguntas frecuentes</h2>
-                </div>
-                <div class="faq-grid">
-                    <article class="faq-card">
-                        <h3>¿Puedo editar los productos sin tocar la web?</h3>
-                        <p>Sí, el catálogo vive en <strong>assets/products.json</strong>. Cambia nombre, precio o stock y se reflejará automáticamente.</p>
-                    </article>
-                    <article class="faq-card">
-                        <h3>¿Cómo personalizo el mensaje de WhatsApp?</h3>
-                        <p>En <strong>script.js</strong> puedes modificar el número y la estructura del mensaje antes de abrir WhatsApp.</p>
-                    </article>
-                    <article class="faq-card">
-                        <h3>¿El carrito funciona sin conexión?</h3>
-                        <p>El carrito usa JavaScript y guarda temporalmente en <em>localStorage</em>. Tus productos se mantienen si recargas.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <aside class="cart-panel" id="cartPanel" aria-labelledby="cartTitle" aria-hidden="true">
-        <div class="cart-header">
-            <h2 id="cartTitle"><i class="fas fa-shopping-bag"></i> Mi carrito</h2>
-            <button class="cart-close" id="cartClose" aria-label="Cerrar carrito"><i class="fas fa-times"></i></button>
-        </div>
-        <div class="cart-body" id="cartItems"></div>
-        <div class="cart-footer">
-            <div class="cart-total">
-                <span>Total:</span>
-                <strong>S/ <span id="cartTotal">0.00</span></strong>
-            </div>
-            <button class="btn btn-primary" id="sendWhatsapp">Enviar por WhatsApp</button>
-        </div>
-    </aside>
-    <div class="cart-backdrop" id="cartBackdrop" aria-hidden="true"></div>
-
-    <footer class="footer">
-        <div class="container footer-grid">
-            <div>
-                <h3>NovaMarket</h3>
-                <p>Tienda web ficticia para portafolio. Integra carrito, pagos y seguimiento básico.</p>
-            </div>
-            <div>
-                <h3>Contacto</h3>
-                <ul>
-                    <li><a href="mailto:hola@novamarket.pe">hola@novamarket.pe</a></li>
-                    <li><a href="https://wa.me/51987611223" target="_blank" rel="noopener noreferrer">WhatsApp: +51 987 611 223</a></li>
-                    <li>Lima, Perú</li>
-                </ul>
-            </div>
-            <div>
-                <h3>Enlaces rápidos</h3>
-                <ul>
-                    <li><a href="#productos">Catálogo</a></li>
-                    <li><a href="#pagos">Pagos</a></li>
-                    <li><a href="#faq">FAQ</a></li>
-                </ul>
-            </div>
-        </div>
-        <p class="footer-bottom">&copy; 2024 NovaMarket. Proyecto demo.</p>
-    </footer>
-
-    <script src="assets/products.js" defer></script>
-    <script src="assets/script.js" defer></script>
+  <header class="nav" id="nav"></header>
+  <main id="app"></main>
+  <footer class="footer" id="footer"></footer>
+  <a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.3 5.1 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2zm0 18.3c-1.5 0-3-.4-4.3-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.3 8.3 0 1 1 12 20.3z"/></svg>
+  </a>
+  <script src="js/config.js"></script>
+  <script src="js/engine.js"></script>
 </body>
 </html>
