@@ -1,7 +1,8 @@
 /* CONTENIDO DE LA DEMO — edita solo este archivo. */
 window.DEMO = {
   marca: {
-    nombre: "Verde Hogar", eslogan: "Plantas & decoración", whatsapp: "51999666777", moneda: "S/",
+    nombre: "Verde Hogar", eslogan: "Plantas & decoración", whatsapp: "51999666777", moneda: "S/", email: "hola@verdehogar.com",
+    redes: { instagram: "https://instagram.com/", facebook: "https://facebook.com/", tiktok: "https://tiktok.com/" },
     colores: { primario: "#2f9e57", secundario: "#7ed957", acento: "#d9f99d", fondo: "#0c150e", superficie: "#132015", texto: "#eefaee", textoSuave: "#aecdb0" }
   },
   secciones: [
